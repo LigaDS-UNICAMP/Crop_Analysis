@@ -1,1 +1,32 @@
+# Ambientes virtuais
+venv/
+.venv/
+env/
+ENV/
 
+# Cache e arquivos compilados do Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Jupyter Notebook / Colab checkpoints
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Configurações locais do Streamlit
+.streamlit/secrets.toml
+
+# IDEs e editores
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+
+# Dados temporários ou artefatos locais grandes (opcional)
+*.log
