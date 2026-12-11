@@ -1,117 +1,66 @@
-# 📊 [Nome do Projeto]
+# 🌾 Crop Analysis — Análise Preditiva e Dashboard da Produção Agrícola na Índia
 
-![UNICAMP](https://img.shields.io/badge/Institui%C3%A7%C3%A3o-UNICAMP-red)
-![LigaDS](https://img.shields.io/badge/Liga-LigaDS-blue)
-![Python](https://img.shields.io/badge/Python-3.11+-blue?logo=python)
-![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B?logo=streamlit)
-![Status](https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow)
+## 📌 Visão Geral do Projeto
+A agricultura é um dos pilares centrais da economia da Índia, respondendo por cerca de 16% do PIB nacional e empregando mais de 45% da força de trabalho do país. Diante desse cenário, este projeto tem como objetivo analisar padrões históricos da produção agrícola indiana entre os anos de **2010 e 2017**, identificar anomalias nos registros, treinar modelos de **Machine Learning** para previsão de safras e estimar a receita bruta gerada pela venda das culturas.
 
-> **Resumo Executivo:** Escreva aqui em 2 ou 3 linhas qual problema de negócio ou pesquisa este projeto resolve, qual base de dados foi utilizada e qual o principal entregável (ex: modelo preditivo, dashboard interativo, análise de segmentação).
-
-🔗 **[Acesse o Dashboard Interativo (Live Demo)](#)** *(adicione o link do Streamlit Cloud quando publicar)*
+Os resultados e simulações são consolidados em um dashboard interativo desenvolvido em **Streamlit**, permitindo a exploração de dados por estado, distrito, ano e cultura agrícola.
 
 ---
 
-## 📌 Contexto e Objetivos
-
-Explique brevemente o cenário do problema e liste os objetivos principais do projeto:
-
-- **Objetivo 1:** Realizar a limpeza, tratamento e análise exploratória dos dados (EDA).
-- **Objetivo 2:** Identificar padrões e gerar insights acionáveis sobre [tema].
-- **Objetivo 3:** Construir e validar um modelo de Machine Learning / aplicação interativa.
+## 🎯 Objetivos
+* **Tratamento e Saneamento de Dados:** Identificar e corrigir inconsistências na base histórica, incluindo valores ausentes (`NaN`), colunas excedentes sem padronização e erros de digitação nos nomes dos distritos indianos (cruzando com a base oficial de distritos).
+* **Análise Exploratória de Dados (EDA):** Mapear tendências temporais, dispersão geográfica e correlações entre área plantada (`Area`), produtividade (`Yield`) e volume produzido (`Production`).
+* **Modelagem Preditiva (Machine Learning):** Avaliar e otimizar algoritmos de regressão (*Linear Regression*, *Ridge*, *Lasso*, *ElasticNet*, *Decision Tree* e *Random Forest*) para prever o volume de produção agrícola e calcular o faturamento bruto estimado com base no preço por quilograma de cada cultura.
+* **Visualização Interativa:** Disponibilizar um painel de controle dinâmico em Streamlit com gráficos interativos em Plotly para suporte à tomada de decisão.
 
 ---
 
-## 🗂️ Estrutura do Repositório
-
-```text
-├── data/               # Bases de dados brutas e tratadas (.csv, .parquet)
-├── images/             # Gráficos e capturas de tela utilizados na documentação
-├── notebook/           # Jupyter Notebooks com a exploração e modelagem
-├── src/                # Scripts Python da aplicação (ex: app.py em Streamlit)
-├── .gitignore          # Arquivos ignorados pelo controle de versão
-├── requirements.txt    # Dependências e bibliotecas do projeto
-└── README.md           # Documentação principal do projeto
-```
+## 🗂️ Estrutura dos Dados
+A base de dados (`Data.xlsx`) está organizada em três abas principais:
+* **`Crops_data`**: Histórico anual (2010–2017) por estado e distrito indiano contendo área cultivada (`1000 ha`), produção (`1000 tons`) e rendimento (`Kg per ha`) para diversas culturas agrícolas (como Arroz, Trigo, Cevada, Algodão, Cana-de-açúcar, Soja, entre outras).
+* **`Prices per kg`**: Tabela de referência financeira com o preço estimado por quilograma (`R$`) para cada uma das 29 culturas catalogadas.
+* **`Districts`**: Lista oficial dos 311 distritos utilizada como gabarito para padronização e correção ortográfica dos registros (ex.: *Kadapa YSR*, *Gurdaspur*, *Ludhiana*, *Mandi* e *Koraput*).
 
 ---
 
-## 🚀 Cronograma de Desenvolvimento (Sprints)
-
-### 🔹 Sprint 1 — Entendimento do Problema e Análise Exploratória (EDA)
-- **Fonte dos Dados:** [Nome do Dataset e link]
-- **Principais etapas:** Tratamento de valores ausentes, análise de distribuições, correlações e levantamento de hipóteses.
-- **Notebook:** `notebook/01_exploracao_dados.ipynb`
-
-### 🔹 Sprint 2 — Modelagem e Avaliação
-- **Abordagem:** [Regressão / Classificação / Clusterização]
-- **Métricas avaliadas:** [Ex: RMSE, R², F1-Score, ROC-AUC]
-- **Resultado:** O modelo [Nome do Modelo] atingiu [valor da métrica], superando o baseline em [X%].
-
-### 🔹 Sprint 3 — Deploy e Visualização Interativa
-- **Ferramenta:** Streamlit (`src/app.py`)
-- **Funcionalidades:** Filtros dinâmicos, visualização de KPIs e simulação de previsões em tempo real.
+## ⚙️ Tecnologias e Bibliotecas Utilizadas
+* **Linguagem:** Python 3.10+
+* **Manipulação e Análise de Dados:** `pandas`, `numpy`, `openpyxl`
+* **Machine Learning:** `scikit-learn` (Regressão Linear, Regularização, Árvores de Decisão, Random Forest e `GridSearchCV`)
+* **Visualização de Dados:** `plotly`, `matplotlib`
+* **Aplicação Web / Dashboard:** `streamlit`
 
 ---
 
-## 💡 Principais Insights e Resultados
+## 🚀 Como Executar o Projeto
 
-*(Substitua pelos gráficos salvos na pasta `images/` e destaque as descobertas mais relevantes)*
-
-![Exemplo de Gráfico](images/seu_grafico_aqui.png)
-
-- **Insight 1:** [Descreva uma descoberta clara apoiada pelos números].
-- **Insight 2:** [Descreva outra descoberta relevante].
-
----
-
-## ▶️ Como Executar Localmente (Passo a Passo)
-
-> **Pré-requisitos:** Ter o [Python](https://www.python.org/downloads/) (marque *"Add python.exe to PATH"* na instalação) e o [Git](https://git-scm.com/downloads) instalados no computador.
-
-1. **Abra o terminal na pasta desejada:**
-   * No Windows, abra o Explorador de Arquivos, entre na pasta onde deseja salvar o projeto (ex: `Documentos`), clique na barra de endereço lá em cima, digite `cmd` e pressione **Enter**.
-
-2. **Baixe o projeto (clone) e entre na pasta dele:**
-   *(Execute um comando por vez, apertando **Enter** após cada linha)*
+1. **Clone o repositório:**
    ```bash
-   git clone https://github.com/LigaDS-UNICAMP/[nome-do-repositorio].git
-   ```
-   ```bash
-   cd [nome-do-repositorio]
+   git clone [https://github.com/seu-usuario/crop-analysis.git](https://github.com/seu-usuario/crop-analysis.git)
+   cd crop-analysis
    ```
 
-3. **Crie um ambiente virtual isolado (`venv`):**
+2. **Crie e ative um ambiente virtual:**
    ```bash
    python -m venv venv
+   # No Linux/macOS:
+   source venv/bin/activate
+   # No Windows:
+   venv\Scripts\activate
    ```
 
-4. **Ative o ambiente virtual:**
-   * **No Windows (Prompt de Comando / CMD):**
-```bash
-venv\Scripts\activate
-```
-   * **No Linux / macOS:**
-```bash
-source venv/bin/activate
-```
-   *(Você saberá que funcionou quando aparecer `(venv)` no início da linha do terminal.)*
-
-5. **Instale as bibliotecas necessárias:**
+3. **Instale as dependências:**
    ```bash
    pip install -r requirements.txt
    ```
 
-6. **Execute a aplicação interativa:**
+4. **Execute o dashboard Streamlit:**
    ```bash
-   streamlit run src/app.py
+   streamlit run app.py
    ```
-   * Se o terminal pedir seu e-mail na primeira vez, basta apertar **Enter** em branco. O dashboard abrirá automaticamente no navegador (`http://localhost:8501`).
+   *(Caso deseje explorar o pipeline de limpeza, EDA e testes de modelos, abra os notebooks na pasta do projeto via Jupyter ou Google Colab).*
 
 ---
 
-## 👥 Equipe Responsável
-
-- **[Nome do Membro 1]** — *Project Owner / Modelagem* · [GitHub](https://github.com/)
-- **[Nome do Membro 2]** — *Análise Exploratória / Visualização* · [GitHub](https://github.com/)
-- **Liga de Ciência de Dados (UNICAMP)** — *Gestão & Revisão Técnica*
+## 👨‍💻 Autor
+* **Lucas C. L. Pimentel** — *Responsável pelo Projeto*
